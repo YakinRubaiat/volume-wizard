@@ -131,11 +131,12 @@ and its taps receive silence.
 cargo test --release
 ```
 
-74 tests, none of which touch your audio:
+78 tests, none of which touch your audio:
 
 - **Engine** — hand-built Core Audio buffers are pushed through capture →
   ring buffer → playback: stereo, mono, surround and planar layouts, gain at
-  every slider position, click-free glides, mute, long gapless streams,
+  every slider position, measured loudness rising at every step from 100%
+  to 200%, click-free glides, mute, long gapless streams,
   catch-up after a stall, and capture/playback on separate threads.
 - **Ring buffer** — ordering, overflow, underrun, wrap-around, randomized
   read/write sizes, concurrent access.

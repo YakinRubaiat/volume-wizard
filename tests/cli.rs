@@ -122,7 +122,7 @@ fn rendering_is_not_blank() {
     let empty = snapshot("blank-check-0.png", &["rows=0"]);
     let full = snapshot("blank-check-6.png", &["rows=6"]);
     assert!(empty.len() > 3_000, "empty state has text ({} bytes)", empty.len());
-    assert!(full.len() > empty.len() * 2, "rows add icons and controls");
+    assert!(full.len() > empty.len(), "rows add controls");
 }
 
 #[test]

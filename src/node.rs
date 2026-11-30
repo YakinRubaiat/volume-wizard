@@ -730,6 +730,63 @@ mod tests {
         }
     }
 
+    /// Loudness (RMS) of what reaches the speakers for a 440 Hz tone
+    /// captured at `level`, with the slider at `pct`.
+    fn loudness_at(pct: u32, level: f32) -> f32 {
+        let mut n = node();
+        n.set_initial_volume(pct as f32 / 100.0);
+        let mut tone: Vec<f32> = (0..4800)
+            .flat_map(|i| {
+                let s = level * (2.0 * std::f32::consts::PI * 440.0 * i as f32 / 48000.0).sin();
+                [s, s]
+            })
+            .collect();
+        let mut heard = Vec::new();
+        for chunk in tone.chunks_mut(1024) {
+            feed_interleaved(&mut n, chunk, 2);
+            heard.extend(play(&mut n, chunk.len()));
+        }
+        (heard.iter().map(|s| s * s).sum::<f32>() / heard.len() as f32).sqrt()
+    }
+
+    #[test]
+    fn every_step_from_100_to_200_percent_is_louder() {
+        let mut last = loudness_at(100, 0.2);
+        for pct in (110..=200).step_by(10) {
+            let now = loudness_at(pct, 0.2);
+            assert!(now > last * 1.04, "{pct}% ({now}) is not louder than the step before ({last})");
+            last = now;
+        }
+    }
+
+    #[test]
+    fn two_hundred_percent_is_twice_as_loud_as_normal() {
+        let normal = loudness_at(100, 0.2);
+        let boosted = loudness_at(200, 0.2);
+        assert!((boosted / normal - 2.0).abs() < 1e-3, "ratio {}", boosted / normal);
+        let db = 20.0 * (boosted / normal).log10();
+        assert!((db - 6.02).abs() < 0.05, "+{db} dB");
+    }
+
+    #[test]
+    fn loudness_tracks_the_slider_across_the_whole_range() {
+        let normal = loudness_at(100, 0.2);
+        for pct in (0..=200).step_by(25) {
+            let ratio = loudness_at(pct, 0.2) / normal;
+            assert!((ratio - pct as f32 / 100.0).abs() < 1e-3, "{pct}% gave {ratio}×");
+        }
+    }
+
+    #[test]
+    fn boost_is_not_capped_by_the_engine_even_for_loud_audio() {
+        // Full-scale input at 200% leaves the engine at 2.0 peak: nothing in
+        // VolumeWizard limits a boost (the output device clips beyond 1.0).
+        let mut n = node();
+        n.set_initial_volume(2.0);
+        feed_interleaved(&mut n, &mut [1.0, -1.0, 1.0, -1.0], 2);
+        assert_eq!(play(&mut n, 4), [2.0, -2.0, 2.0, -2.0]);
+    }
+
     #[test]
     fn error_codes_are_readable() {
         assert_eq!(oss("x", fourcc(b"what") as i32), format!("x failed: OSStatus {} (what)", fourcc(b"what") as i32));
