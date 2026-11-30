@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="VolumeWizard icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7C5CFF"/>
+      <stop offset="1" stop-color="#2B1D8F"/>
+    </linearGradient>
+    <linearGradient id="knob" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E4E0FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="52" fill="url(#bg)"/>
+  <!-- tracks -->
+  <g stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="12" stroke-linecap="round">
+    <line x1="80" y1="64" x2="80" y2="192"/>
+    <line x1="128" y1="64" x2="128" y2="192"/>
+    <line x1="176" y1="64" x2="176" y2="192"/>
+  </g>
+  <!-- levels -->
+  <g stroke="#FFFFFF" stroke-width="12" stroke-linecap="round">
+    <line x1="80" y1="150" x2="80" y2="192"/>
+    <line x1="128" y1="92" x2="128" y2="192"/>
+    <line x1="176" y1="124" x2="176" y2="192"/>
+  </g>
+  <!-- knobs -->
+  <g fill="url(#knob)" stroke="#1E1466" stroke-opacity="0.25" stroke-width="2">
+    <rect x="60" y="136" width="40" height="26" rx="13"/>
+    <rect x="108" y="78" width="40" height="26" rx="13"/>
+    <rect x="156" y="110" width="40" height="26" rx="13"/>
+  </g>
+</svg>
