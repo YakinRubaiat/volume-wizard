@@ -30,7 +30,7 @@ macOS has one volume for everything. VolumeWizard gives every app its own.
 Requires **macOS 14.2 or newer** and a Rust toolchain.
 
 ```bash
-git clone <this repo> && cd volume-wizard
+git clone https://github.com/YakinRubaiat/volume-wizard.git && cd volume-wizard
 ./bundle.sh
 open target/VolumeWizard.app
 ```
